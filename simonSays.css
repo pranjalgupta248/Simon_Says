@@ -1,0 +1,197 @@
+body{
+    background-color: bisque;
+    text-align: center;
+}
+
+#gameBoard{
+    display: grid;
+    grid-template-columns: repeat(2, 150px);
+    justify-content: center;
+    gap: 20px;
+}
+
+.box{
+    height: 150px;
+    width: 150px;
+    border-radius: 25px;
+    border: 3px solid black;
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+.red{
+    background-color: rgb(183, 0, 0);
+}
+
+.green{
+    background-color: rgb(6, 137, 6);
+}
+
+.blue{
+    background-color: rgb(4, 4, 153);
+}
+
+.yellow{
+    background-color: rgb(180, 180, 5);
+}
+
+.box:active{
+    transform: scale(0.95);
+}
+
+.flash{
+    background-color: white;
+    box-shadow: 0 0 25px white;
+}
+
+
+
+
+```css
+/* ===== Simon Says: Visual Upgrade ===== */
+
+/* Overall page */
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 30px 16px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #f1f5ff;
+
+    background:
+        radial-gradient(ellipse at top, #10264b 0%, transparent 55%),
+        linear-gradient(135deg, #050816, #0b1226 55%, #030611);
+}
+
+/* Game title and text */
+h1 {
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    letter-spacing: 3px;
+    margin: 0 0 12px;
+    color: #f4f8ff;
+    text-shadow: 0 0 22px #4388ff80;
+}
+
+h2, p {
+    color: #a9bddf;
+}
+
+/* Game board */
+#gameBoard {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 150px));
+    justify-content: center;
+    gap: 20px;
+
+    margin: 28px auto;
+    padding: 24px;
+
+    background: #08152b80;
+    border: 1px solid #264a85;
+    border-radius: 28px;
+    box-shadow:
+        0 20px 60px #0008,
+        0 0 35px #1459c522;
+}
+
+/* Colored buttons */
+.box {
+    width: 150px;
+    height: 150px;
+    box-sizing: border-box;
+
+    border: 3px solid #ffffff25;
+    border-radius: 25px;
+    cursor: pointer;
+
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.2s ease,
+        filter 0.2s ease;
+
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+/* Individual colors */
+.red {
+    background: linear-gradient(145deg, #ff5364, #e60027);
+    box-shadow: 0 0 18px #ff203844;
+}
+
+.green {
+    background: linear-gradient(145deg, #20f58b, #00a94f);
+    box-shadow: 0 0 18px #00ff7740;
+}
+
+.blue {
+    background: linear-gradient(145deg, #32baff, #1749ff);
+    box-shadow: 0 0 18px #168bff44;
+}
+
+.yellow {
+    background: linear-gradient(145deg, #ffe85b, #ffb900);
+    box-shadow: 0 0 18px #ffc40044;
+}
+
+/* Hover effect */
+@media (hover: hover) {
+    .box:hover {
+        transform: scale(1.04);
+        filter: brightness(1.12);
+    }
+}
+
+/* Click effect */
+.box:active {
+    transform: scale(0.94);
+}
+
+/* Existing flash class */
+.flash {
+    background: white !important;
+    border-color: white;
+    box-shadow: 0 0 30px white, 0 0 60px #ffffffaa;
+    filter: brightness(1.4);
+}
+
+/* Mobile responsive */
+@media (max-width: 420px) {
+    #gameBoard {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        padding: 16px;
+        width: min(100%, 330px);
+        box-sizing: border-box;
+    }
+
+    .box {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1;
+        border-radius: 20px;
+    }
+
+    h1 {
+        letter-spacing: 2px;
+    }
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+    .box {
+        transition: none;
+    }
+}
+
+
+.overGame{
+    background-color: red;
+}
